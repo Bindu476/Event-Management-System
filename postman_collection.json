@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Event Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"admin@ems.com\",\"password\":\"Admin@123\"}" }
+      }
+    },
+    {
+      "name": "Events",
+      "request": { "method": "GET", "url": "{{baseUrl}}/events?timing=upcoming&sort=newest" }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Campus Tech Fest\",\"category\":\"Conference\",\"venue\":\"Main Auditorium\",\"organizer\":\"Campus Club\",\"startsAt\":\"2026-12-20T10:00\",\"registrationDeadline\":\"2026-12-18T23:59\",\"capacity\":300,\"price\":499,\"description\":\"Student technology festival.\"}"
+        }
+      }
+    },
+    {
+      "name": "Analytics Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/analytics/dashboard"
+      }
+    },
+    {
+      "name": "QR Check-in",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/checkin",
+        "body": { "mode": "raw", "raw": "{\"ticketCode\":\"EVT-CHANGE-ME\"}" }
+      }
+    }
+  ]
+}
